@@ -1,0 +1,96 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.9, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+test_outputs.py FFF.F                                                    [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_identified_constants ___________________________
+
+    def test_identified_constants():
+        """The five constants must match the minimiser of the stated weighted-least-squares
+        convention: k_ref within 0.05 % and kd_ref within 0.9 % (relative), E within 70 J/mol, Ed
+        within 900 J/mol and d within 0.05 (absolute). Basis: half of the one-standard-error
+        uncertainty that the stated lab-data noise puts on each constant, rounded down; correct
+        implementations agree with each other to better than 1e-5 relative."""
+        const, _, _ = _predictions()
+        tol = EXPECTED["tolerances"]["constants"]
+        bad = []
+        for k in CONST_KEYS:
+            ref = CONSTANTS[k]
+            if "rel" in tol[k]:
+                ok = abs(const[k] - ref) <= tol[k]["rel"] * abs(ref)
+            else:
+                ok = abs(const[k] - ref) <= tol[k]["abs"]
+            if not ok:
+                bad.append(f"{k}: {const[k]!r} vs {ref!r} (tolerance {tol[k]})")
+>       assert not bad, "constants outside tolerance: " + "; ".join(bad)
+E       AssertionError: constants outside tolerance: kd_ref_per_day: 0.0009430943696650052 vs 0.0015198605798982117 (tolerance {'rel': 0.009}); d: 1.1997745560574782 vs 1.5496069889087425 (tolerance {'abs': 0.05})
+E       assert not ["kd_ref_per_day: 0.0009430943696650052 vs 0.0015198605798982117 (tolerance {'rel': 0.009})", "d: 1.1997745560574782 vs 1.5496069889087425 (tolerance {'abs': 0.05})"]
+
+test_outputs.py:145: AssertionError
+________________________ test_predicted_exit_conversion ________________________
+
+    def test_predicted_exit_conversion():
+        """Exit conversion of the industrial bed under the stated operating plan at days 0, 90, 180,
+        270 and 300 must be within 0.001, 0.001, 0.002, 0.006 and 0.01 (absolute) of the model at the
+        convention constants. Basis: half of the propagated one-standard-error noise uncertainty of
+        each prediction, rounded down, but never below 0.001 (over 100x the numerical spread between
+        correct methods)."""
+        _, X, _ = _predictions()
+        tol = EXPECTED["tolerances"]["exit_conversion_abs"]
+        bad = [f"{k}: {X[k]!r} vs {EXPECTED['exit_conversion'][k]!r} (tolerance {tol[k]})"
+               for k in X_KEYS if not abs(X[k] - EXPECTED["exit_conversion"][k]) <= tol[k]]
+>       assert not bad, "exit conversion outside tolerance: " + "; ".join(bad)
+E       AssertionError: exit conversion outside tolerance: t_90_day: 0.8504159968879716 vs 0.9004453469339658 (tolerance 0.001); t_180_day: 0.7985846371448466 vs 0.9180845241390461 (tolerance 0.002); t_270_day: 0.624428666844731 vs 0.9038620438724703 (tolerance 0.006); t_300_day: 0.506090713788401 vs 0.8600412443710098 (tolerance 0.01)
+E       assert not ['t_90_day: 0.8504159968879716 vs 0.9004453469339658 (tolerance 0.001)', 't_180_day: 0.7985846371448466 vs 0.918084524...844731 vs 0.9038620438724703 (tolerance 0.006)', 't_300_day: 0.506090713788401 vs 0.8600412443710098 (tolerance 0.01)']
+
+test_outputs.py:158: AssertionError
+_______________________ test_predicted_activity_profile ________________________
+
+    def test_predicted_activity_profile():
+        """Catalyst activity at the bed inlet (z = 0), middle (z = L/2) and outlet (z = L) at the end
+        of the operating plan (day 300) must be within 0.009, 0.01 and 0.01 (absolute) of the model at
+        the convention constants. Basis: half of the propagated one-standard-error noise uncertainty,
+        rounded down. A model that misplaces the deactivation front misses these by 0.1 or more."""
+        _, _, a = _predictions()
+        tol = EXPECTED["tolerances"]["activity_abs"]
+        bad = [f"{k}: {a[k]!r} vs {EXPECTED['activity_at_300_day'][k]!r} (tolerance {tol[k]})"
+               for k in A_KEYS if not abs(a[k] - EXPECTED["activity_at_300_day"][k]) <= tol[k]]
+>       assert not bad, "activity outside tolerance: " + "; ".join(bad)
+E       AssertionError: activity outside tolerance: middle: 0.11824217907253926 vs 0.2827569458966322 (tolerance 0.01); outlet: 0.11824217907253923 vs 0.7036597482617208 (tolerance 0.01)
+E       assert not ['middle: 0.11824217907253926 vs 0.2827569458966322 (tolerance 0.01)', 'outlet: 0.11824217907253923 vs 0.7036597482617208 (tolerance 0.01)']
+
+test_outputs.py:170: AssertionError
+____________________ test_program_conversion_and_run_length ____________________
+
+    def test_program_conversion_and_run_length():
+        """Re-simulated in the plant model at the convention constants, the program must keep the exit
+        conversion at or above 0.92 at every instant from day 0 to its end time (samples at most 0.05
+        day apart plus Brent refinement of the deepest local minima; plant numerical error below 1e-9),
+        and its end time (the run length) must be at least 99.0 % of the best-known run length of the
+        stated design problem. Basis: two independent correct design methods reach 0.05 % and 0.11 %
+        below the best-known value with conversion margins of 1e-4 and 2e-4; a margin of 0.001 costs
+        0.5 % and one of 0.002 about 1.0 %; the best 3-point program is 1.4 % short."""
+        t, T = _program()
+        run = plant.ProgramRun(t, T, tuple(CONSTANTS[k] for k in CONST_KEYS), BED)
+        x_min, t_at = run.min_conversion()
+        assert x_min >= LIM["X_target"], \
+            f"exit conversion falls to {x_min:.6f} < {LIM['X_target']} at day {t_at:.3f}"
+        need = DESIGN["required_run_length_day"]
+>       assert t[-1] >= need, f"run length {t[-1]:.3f} days is below the required {need:.3f} days"
+E       AssertionError: run length 104.522 days is below the required 318.587 days
+E       assert 104.52152236049314 >= 318.5869862979913
+
+test_outputs.py:201: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_outputs.py::test_program_limits
+FAILED test_outputs.py::test_identified_constants - AssertionError: constants...
+FAILED test_outputs.py::test_predicted_exit_conversion - AssertionError: exit...
+FAILED test_outputs.py::test_predicted_activity_profile - AssertionError: act...
+FAILED test_outputs.py::test_program_conversion_and_run_length - AssertionErr...
+========================= 4 failed, 1 passed in 0.26s ==========================
+reward: 0

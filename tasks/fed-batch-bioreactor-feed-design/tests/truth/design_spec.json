@@ -1,0 +1,17 @@
+{
+  "description": "Production fed-batch to be designed. Same stirred tank, air sparging, agitation and aeration at their maximum (kLa = kLa_max for the whole run).",
+  "kLa_max_per_h": 360.0,
+  "S_F_g_per_L": 500.0,
+  "X0_g_per_L": 0.25,
+  "S0_g_per_L": 8.0,
+  "P0_g_per_L": 0.0,
+  "C0_mg_per_L": 7.0,
+  "V0_L": 1.5,
+  "final_time_h": 30.0,
+  "max_segments": 6,
+  "feed_min_L_per_h": 0.0,
+  "feed_max_L_per_h": 0.040,
+  "V_max_L": 2.0,
+  "DO_min_mg_per_L": 1.40,
+  "S_final_max_g_per_L": 0.50
+}

@@ -1,0 +1,119 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.9, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+test_outputs.py FFF..                                                    [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_identified_constants ___________________________
+
+    def test_identified_constants():
+        """The five constants must match the minimiser of the stated weighted-least-squares
+        convention: k_ref within 0.05 % and kd_ref within 0.9 % (relative), E within 70 J/mol, Ed
+        within 900 J/mol and d within 0.05 (absolute). Basis: half of the one-standard-error
+        uncertainty that the stated lab-data noise puts on each constant, rounded down; correct
+        implementations agree with each other to better than 1e-5 relative."""
+>       const, _, _ = _predictions()
+                      ^^^^^^^^^^^^^^
+
+test_outputs.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_outputs.py:103: in _predictions
+    _object(doc["exit_conversion"], X_KEYS, "exit_conversion"),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_outputs.py:94: in _object
+    return {k: _number(obj[k], f"{where}.{k}") for k in keys}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_outputs.py:94: in <dictcomp>
+    return {k: _number(obj[k], f"{where}.{k}") for k in keys}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+v = '0.9459467503574412', where = 'exit_conversion.t_0_day'
+
+    def _number(v, where):
+>       assert isinstance(v, (int, float)) and not isinstance(v, bool), \
+            f"{where} must be a JSON number, got {type(v).__name__}"
+E       AssertionError: exit_conversion.t_0_day must be a JSON number, got str
+E       assert (False)
+E        +  where False = isinstance('0.9459467503574412', (<class 'int'>, <class 'float'>))
+
+test_outputs.py:84: AssertionError
+________________________ test_predicted_exit_conversion ________________________
+
+    def test_predicted_exit_conversion():
+        """Exit conversion of the industrial bed under the stated operating plan at days 0, 90, 180,
+        270 and 300 must be within 0.001, 0.001, 0.002, 0.006 and 0.01 (absolute) of the model at the
+        convention constants. Basis: half of the propagated one-standard-error noise uncertainty of
+        each prediction, rounded down, but never below 0.001 (over 100x the numerical spread between
+        correct methods)."""
+>       _, X, _ = _predictions()
+                  ^^^^^^^^^^^^^^
+
+test_outputs.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_outputs.py:103: in _predictions
+    _object(doc["exit_conversion"], X_KEYS, "exit_conversion"),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_outputs.py:94: in _object
+    return {k: _number(obj[k], f"{where}.{k}") for k in keys}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_outputs.py:94: in <dictcomp>
+    return {k: _number(obj[k], f"{where}.{k}") for k in keys}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+v = '0.9459467503574412', where = 'exit_conversion.t_0_day'
+
+    def _number(v, where):
+>       assert isinstance(v, (int, float)) and not isinstance(v, bool), \
+            f"{where} must be a JSON number, got {type(v).__name__}"
+E       AssertionError: exit_conversion.t_0_day must be a JSON number, got str
+E       assert (False)
+E        +  where False = isinstance('0.9459467503574412', (<class 'int'>, <class 'float'>))
+
+test_outputs.py:84: AssertionError
+_______________________ test_predicted_activity_profile ________________________
+
+    def test_predicted_activity_profile():
+        """Catalyst activity at the bed inlet (z = 0), middle (z = L/2) and outlet (z = L) at the end
+        of the operating plan (day 300) must be within 0.009, 0.01 and 0.01 (absolute) of the model at
+        the convention constants. Basis: half of the propagated one-standard-error noise uncertainty,
+        rounded down. A model that misplaces the deactivation front misses these by 0.1 or more."""
+>       _, _, a = _predictions()
+                  ^^^^^^^^^^^^^^
+
+test_outputs.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_outputs.py:103: in _predictions
+    _object(doc["exit_conversion"], X_KEYS, "exit_conversion"),
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_outputs.py:94: in _object
+    return {k: _number(obj[k], f"{where}.{k}") for k in keys}
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+test_outputs.py:94: in <dictcomp>
+    return {k: _number(obj[k], f"{where}.{k}") for k in keys}
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+v = '0.9459467503574412', where = 'exit_conversion.t_0_day'
+
+    def _number(v, where):
+>       assert isinstance(v, (int, float)) and not isinstance(v, bool), \
+            f"{where} must be a JSON number, got {type(v).__name__}"
+E       AssertionError: exit_conversion.t_0_day must be a JSON number, got str
+E       assert (False)
+E        +  where False = isinstance('0.9459467503574412', (<class 'int'>, <class 'float'>))
+
+test_outputs.py:84: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_outputs.py::test_program_limits
+PASSED test_outputs.py::test_program_conversion_and_run_length
+FAILED test_outputs.py::test_identified_constants - AssertionError: exit_conv...
+FAILED test_outputs.py::test_predicted_exit_conversion - AssertionError: exit...
+FAILED test_outputs.py::test_predicted_activity_profile - AssertionError: exi...
+========================= 3 failed, 2 passed in 0.29s ==========================
+reward: 0

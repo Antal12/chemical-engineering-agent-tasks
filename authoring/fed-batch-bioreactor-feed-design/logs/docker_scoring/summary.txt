@@ -1,0 +1,9 @@
+oracle_harbor exit=0 reward=1
+nop exit=0 reward=0
+monod exit=0 reward=0
+no_oxygen_limit exit=0 reward=0
+textbook_exponential exit=0 reward=0
+unweighted_fit exit=0 reward=0
+greedy_equal_segments exit=0 reward=0
+margin_design exit=0 reward=1
+independent exit=0 reward=1

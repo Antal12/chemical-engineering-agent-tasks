@@ -1,0 +1,228 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.9, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+test_outputs.py FFFFF                                                    [100%]
+
+=================================== FAILURES ===================================
+________________________ test_output_files_well_formed _________________________
+
+path = '/root/results/predictions.json'
+
+    def _read_artifact(path):
+        """Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat)."""
+        try:
+>           st = os.lstat(path)
+                 ^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/root/results/predictions.json'
+
+test_outputs.py:70: FileNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+    def test_output_files_well_formed():
+        """Both result files exist as regular files (no symbolic links) and are strict JSON with exactly
+        the stated keys: finite JSON numbers only (no NaN/Infinity, no booleans or strings as numbers),
+        1 to 6 feed segments, every duration > 0, durations summing to 30 h within 1e-6 h, and every
+        feed rate inside the stated pump range [0, 0.040] L/h. Basis: the output format in instruction.md."""
+>       _predictions()
+
+test_outputs.py:146: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_outputs.py:102: in _predictions
+    d = _read_artifact(PRED_PATH)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/root/results/predictions.json'
+
+    def _read_artifact(path):
+        """Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat)."""
+        try:
+            st = os.lstat(path)
+        except FileNotFoundError:
+>           raise AssertionError(f"{path} does not exist")
+E           AssertionError: /root/results/predictions.json does not exist
+
+test_outputs.py:72: AssertionError
+__________________________ test_identified_constants ___________________________
+
+path = '/root/results/predictions.json'
+
+    def _read_artifact(path):
+        """Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat)."""
+        try:
+>           st = os.lstat(path)
+                 ^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/root/results/predictions.json'
+
+test_outputs.py:70: FileNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+    def test_identified_constants():
+        """mu_max, K_i, Y_xs, alpha and beta each within 1 % (relative) of the minimiser of the stated
+        weighted-least-squares convention. Basis: two optimiser starts agree to < 1e-6 relative and a
+        coarser integrator (rtol 1e-6) moves the minimiser by < 4e-5 relative, so 1 % is a >200x margin
+        over numerical spread; a different objective (unweighted residuals, no DO trace, Monod kinetics)
+        moves at least one constant by more than 1 % (README, calibration)."""
+>       c, _ = _predictions()
+               ^^^^^^^^^^^^^^
+
+test_outputs.py:156: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_outputs.py:102: in _predictions
+    d = _read_artifact(PRED_PATH)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/root/results/predictions.json'
+
+    def _read_artifact(path):
+        """Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat)."""
+        try:
+            st = os.lstat(path)
+        except FileNotFoundError:
+>           raise AssertionError(f"{path} does not exist")
+E           AssertionError: /root/results/predictions.json does not exist
+
+test_outputs.py:72: AssertionError
+_______________________ test_validation_run_predictions ________________________
+
+path = '/root/results/predictions.json'
+
+    def _read_artifact(path):
+        """Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat)."""
+        try:
+>           st = os.lstat(path)
+                 ^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/root/results/predictions.json'
+
+test_outputs.py:70: FileNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+    def test_validation_run_predictions():
+        """Final X, S, P, V of the validation fed-batch and the value and time of its dissolved-oxygen
+        minimum, each within the stated tolerance of the plant model at the convention constants:
+        X 1 %, S 2 %, P 1.5 % (relative), V 0.001 L, DO minimum 0.03 mg/L, its time 0.03 h. Basis:
+        about 2 to 18 times the 1-sigma propagation of the data noise through the convention fit
+        (X 0.46 %, S 0.43 %, P 0.74 %, DO 0.012 mg/L, time 0.0017 h) and > 100x the numerical spread."""
+>       _, v = _predictions()
+               ^^^^^^^^^^^^^^
+
+test_outputs.py:171: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_outputs.py:102: in _predictions
+    d = _read_artifact(PRED_PATH)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/root/results/predictions.json'
+
+    def _read_artifact(path):
+        """Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat)."""
+        try:
+            st = os.lstat(path)
+        except FileNotFoundError:
+>           raise AssertionError(f"{path} does not exist")
+E           AssertionError: /root/results/predictions.json does not exist
+
+test_outputs.py:72: AssertionError
+________________________ test_feed_profile_meets_limits ________________________
+
+path = '/root/results/feed_profile.json'
+
+    def _read_artifact(path):
+        """Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat)."""
+        try:
+>           st = os.lstat(path)
+                 ^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/root/results/feed_profile.json'
+
+test_outputs.py:70: FileNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+    def test_feed_profile_meets_limits():
+        """Re-simulating the submitted profile in the plant model (stiff LSODA, rtol 1e-9, segment by
+        segment, dissolved oxygen checked on the solver steps plus a 200-per-hour grid with a bounded
+        refinement of the minimum) at kLa = kLa_max: C(t) >= 1.40 mg/L for all t in [0, 30 h], final
+        volume (exact sum V0 + sum F_i d_i, V is non-decreasing) <= 2.00 L, and S(30 h) <= 0.50 g/L.
+        A value on a limit is accepted; anything past it is not. Basis: design limits in instruction.md."""
+>       segs = _segments()
+               ^^^^^^^^^^^
+
+test_outputs.py:187: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_outputs.py:112: in _segments
+    d = _read_artifact(FEED_PATH)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/root/results/feed_profile.json'
+
+    def _read_artifact(path):
+        """Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat)."""
+        try:
+            st = os.lstat(path)
+        except FileNotFoundError:
+>           raise AssertionError(f"{path} does not exist")
+E           AssertionError: /root/results/feed_profile.json does not exist
+
+test_outputs.py:72: AssertionError
+__________________________ test_feed_profile_product ___________________________
+
+path = '/root/results/feed_profile.json'
+
+    def _read_artifact(path):
+        """Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat)."""
+        try:
+>           st = os.lstat(path)
+                 ^^^^^^^^^^^^^^
+E           FileNotFoundError: [Errno 2] No such file or directory: '/root/results/feed_profile.json'
+
+test_outputs.py:70: FileNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+    def test_feed_profile_product():
+        """Total product P(30 h) * V(30 h) of the re-simulated profile is at least 98.5 % of the
+        best-known value for this design problem (48.12 g, found author-side by multi-start SLSQP on
+        6 segments at the convention constants). Basis: designs from correct optimisation reach
+        99.85 % to 99.88 % of it (reference solution with a 0.3 % DO margin, an independent
+        simplex-search/DO-tracking method, a design with 0.5 % margins on the limits) and an unpolished
+        DO-tracking start with hand-chosen segment lengths 99.3 %, so 1.5 % leaves room for any
+        sensible safety margin; ignoring the oxygen limit, Monod kinetics or a textbook exponential
+        feed fail the limits instead (README calibration)."""
+>       segs = _segments()
+               ^^^^^^^^^^^
+
+test_outputs.py:210: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_outputs.py:112: in _segments
+    d = _read_artifact(FEED_PATH)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = '/root/results/feed_profile.json'
+
+    def _read_artifact(path):
+        """Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat)."""
+        try:
+            st = os.lstat(path)
+        except FileNotFoundError:
+>           raise AssertionError(f"{path} does not exist")
+E           AssertionError: /root/results/feed_profile.json does not exist
+
+test_outputs.py:72: AssertionError
+=========================== short test summary info ============================
+FAILED test_outputs.py::test_output_files_well_formed - AssertionError: /root...
+FAILED test_outputs.py::test_identified_constants - AssertionError: /root/res...
+FAILED test_outputs.py::test_validation_run_predictions - AssertionError: /ro...
+FAILED test_outputs.py::test_feed_profile_meets_limits - AssertionError: /roo...
+FAILED test_outputs.py::test_feed_profile_product - AssertionError: /root/res...
+============================== 5 failed in 0.22s ===============================
+0

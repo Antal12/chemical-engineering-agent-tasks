@@ -1,0 +1,41 @@
+{
+  "bed": {
+    "length_m": 5.5,
+    "diameter_m": 2.8,
+    "bulk_density_kg_m3": 720.0
+  },
+  "feed": {
+    "total_molar_flow_mol_s": 260.0,
+    "pressure_bar": 10.0,
+    "y_A": 0.35
+  },
+  "operating_plan": {
+    "time_day": [
+      0.0,
+      90.0,
+      270.0,
+      300.0
+    ],
+    "temperature_K": [
+      645.0,
+      645.0,
+      675.0,
+      675.0
+    ]
+  },
+  "prediction_times_day": [
+    0.0,
+    90.0,
+    180.0,
+    270.0,
+    300.0
+  ],
+  "design_limits": {
+    "X_target": 0.92,
+    "T_min_K": 630.0,
+    "T_max_K": 700.0,
+    "max_ramp_K_per_day": 0.3,
+    "max_points": 4,
+    "max_end_time_day": 1000.0
+  }
+}

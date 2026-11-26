@@ -1,0 +1,80 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 0,
+            "failed": 5,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1795707455.8415413,
+            "stop": 1795707456.059959
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_output_files_well_formed",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0005747440000050119,
+                "start": 1795707456.0096767,
+                "stop": 1795707456.0325317,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "path = '/root/results/predictions.json'\n\n    def _read_artifact(path):\n        \"\"\"Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat).\"\"\"\n        try:\n>           st = os.lstat(path)\n                 ^^^^^^^^^^^^^^\nE           FileNotFoundError: [Errno 2] No such file or directory: '/root/results/predictions.json'\n\ntest_outputs.py:70: FileNotFoundError\n\nDuring handling of the above exception, another exception occurred:\n\n    def test_output_files_well_formed():\n        \"\"\"Both result files exist as regular files (no symbolic links) and are strict JSON with exactly\n        the stated keys: finite JSON numbers only (no NaN/Infinity, no booleans or strings as numbers),\n        1 to 6 feed segments, every duration > 0, durations summing to 30 h within 1e-6 h, and every\n        feed rate inside the stated pump range [0, 0.040] L/h. Basis: the output format in instruction.md.\"\"\"\n>       _predictions()\n\ntest_outputs.py:146: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntest_outputs.py:102: in _predictions\n    d = _read_artifact(PRED_PATH)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\npath = '/root/results/predictions.json'\n\n    def _read_artifact(path):\n        \"\"\"Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat).\"\"\"\n        try:\n            st = os.lstat(path)\n        except FileNotFoundError:\n>           raise AssertionError(f\"{path} does not exist\")\nE           AssertionError: /root/results/predictions.json does not exist\n\ntest_outputs.py:72: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_identified_constants",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0003869480005960213,
+                "start": 1795707456.0327985,
+                "stop": 1795707456.0394835,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "path = '/root/results/predictions.json'\n\n    def _read_artifact(path):\n        \"\"\"Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat).\"\"\"\n        try:\n>           st = os.lstat(path)\n                 ^^^^^^^^^^^^^^\nE           FileNotFoundError: [Errno 2] No such file or directory: '/root/results/predictions.json'\n\ntest_outputs.py:70: FileNotFoundError\n\nDuring handling of the above exception, another exception occurred:\n\n    def test_identified_constants():\n        \"\"\"mu_max, K_i, Y_xs, alpha and beta each within 1 % (relative) of the minimiser of the stated\n        weighted-least-squares convention. Basis: two optimiser starts agree to < 1e-6 relative and a\n        coarser integrator (rtol 1e-6) moves the minimiser by < 4e-5 relative, so 1 % is a >200x margin\n        over numerical spread; a different objective (unweighted residuals, no DO trace, Monod kinetics)\n        moves at least one constant by more than 1 % (README, calibration).\"\"\"\n>       c, _ = _predictions()\n               ^^^^^^^^^^^^^^\n\ntest_outputs.py:156: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntest_outputs.py:102: in _predictions\n    d = _read_artifact(PRED_PATH)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\npath = '/root/results/predictions.json'\n\n    def _read_artifact(path):\n        \"\"\"Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat).\"\"\"\n        try:\n            st = os.lstat(path)\n        except FileNotFoundError:\n>           raise AssertionError(f\"{path} does not exist\")\nE           AssertionError: /root/results/predictions.json does not exist\n\ntest_outputs.py:72: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_validation_run_predictions",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00039007099894661224,
+                "start": 1795707456.0397136,
+                "stop": 1795707456.046315,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "path = '/root/results/predictions.json'\n\n    def _read_artifact(path):\n        \"\"\"Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat).\"\"\"\n        try:\n>           st = os.lstat(path)\n                 ^^^^^^^^^^^^^^\nE           FileNotFoundError: [Errno 2] No such file or directory: '/root/results/predictions.json'\n\ntest_outputs.py:70: FileNotFoundError\n\nDuring handling of the above exception, another exception occurred:\n\n    def test_validation_run_predictions():\n        \"\"\"Final X, S, P, V of the validation fed-batch and the value and time of its dissolved-oxygen\n        minimum, each within the stated tolerance of the plant model at the convention constants:\n        X 1 %, S 2 %, P 1.5 % (relative), V 0.001 L, DO minimum 0.03 mg/L, its time 0.03 h. Basis:\n        about 2 to 18 times the 1-sigma propagation of the data noise through the convention fit\n        (X 0.46 %, S 0.43 %, P 0.74 %, DO 0.012 mg/L, time 0.0017 h) and > 100x the numerical spread.\"\"\"\n>       _, v = _predictions()\n               ^^^^^^^^^^^^^^\n\ntest_outputs.py:171: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntest_outputs.py:102: in _predictions\n    d = _read_artifact(PRED_PATH)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\npath = '/root/results/predictions.json'\n\n    def _read_artifact(path):\n        \"\"\"Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat).\"\"\"\n        try:\n            st = os.lstat(path)\n        except FileNotFoundError:\n>           raise AssertionError(f\"{path} does not exist\")\nE           AssertionError: /root/results/predictions.json does not exist\n\ntest_outputs.py:72: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_feed_profile_meets_limits",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.00036166099926049355,
+                "start": 1795707456.0465062,
+                "stop": 1795707456.053029,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "path = '/root/results/feed_profile.json'\n\n    def _read_artifact(path):\n        \"\"\"Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat).\"\"\"\n        try:\n>           st = os.lstat(path)\n                 ^^^^^^^^^^^^^^\nE           FileNotFoundError: [Errno 2] No such file or directory: '/root/results/feed_profile.json'\n\ntest_outputs.py:70: FileNotFoundError\n\nDuring handling of the above exception, another exception occurred:\n\n    def test_feed_profile_meets_limits():\n        \"\"\"Re-simulating the submitted profile in the plant model (stiff LSODA, rtol 1e-9, segment by\n        segment, dissolved oxygen checked on the solver steps plus a 200-per-hour grid with a bounded\n        refinement of the minimum) at kLa = kLa_max: C(t) >= 1.40 mg/L for all t in [0, 30 h], final\n        volume (exact sum V0 + sum F_i d_i, V is non-decreasing) <= 2.00 L, and S(30 h) <= 0.50 g/L.\n        A value on a limit is accepted; anything past it is not. Basis: design limits in instruction.md.\"\"\"\n>       segs = _segments()\n               ^^^^^^^^^^^\n\ntest_outputs.py:187: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntest_outputs.py:112: in _segments\n    d = _read_artifact(FEED_PATH)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\npath = '/root/results/feed_profile.json'\n\n    def _read_artifact(path):\n        \"\"\"Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat).\"\"\"\n        try:\n            st = os.lstat(path)\n        except FileNotFoundError:\n>           raise AssertionError(f\"{path} does not exist\")\nE           AssertionError: /root/results/feed_profile.json does not exist\n\ntest_outputs.py:72: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_feed_profile_product",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.0003167749991916935,
+                "start": 1795707456.0532072,
+                "stop": 1795707456.059785,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "path = '/root/results/feed_profile.json'\n\n    def _read_artifact(path):\n        \"\"\"Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat).\"\"\"\n        try:\n>           st = os.lstat(path)\n                 ^^^^^^^^^^^^^^\nE           FileNotFoundError: [Errno 2] No such file or directory: '/root/results/feed_profile.json'\n\ntest_outputs.py:70: FileNotFoundError\n\nDuring handling of the above exception, another exception occurred:\n\n    def test_feed_profile_product():\n        \"\"\"Total product P(30 h) * V(30 h) of the re-simulated profile is at least 98.5 % of the\n        best-known value for this design problem (48.12 g, found author-side by multi-start SLSQP on\n        6 segments at the convention constants). Basis: designs from correct optimisation reach\n        99.85 % to 99.88 % of it (reference solution with a 0.3 % DO margin, an independent\n        simplex-search/DO-tracking method, a design with 0.5 % margins on the limits) and an unpolished\n        DO-tracking start with hand-chosen segment lengths 99.3 %, so 1.5 % leaves room for any\n        sensible safety margin; ignoring the oxygen limit, Monod kinetics or a textbook exponential\n        feed fail the limits instead (README calibration).\"\"\"\n>       segs = _segments()\n               ^^^^^^^^^^^\n\ntest_outputs.py:210: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntest_outputs.py:112: in _segments\n    d = _read_artifact(FEED_PATH)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\npath = '/root/results/feed_profile.json'\n\n    def _read_artifact(path):\n        \"\"\"Read a JSON artifact without following symbolic links (lstat, O_NOFOLLOW, fstat).\"\"\"\n        try:\n            st = os.lstat(path)\n        except FileNotFoundError:\n>           raise AssertionError(f\"{path} does not exist\")\nE           AssertionError: /root/results/feed_profile.json does not exist\n\ntest_outputs.py:72: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

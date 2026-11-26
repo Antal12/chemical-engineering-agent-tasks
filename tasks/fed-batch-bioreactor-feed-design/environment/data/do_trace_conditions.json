@@ -1,0 +1,10 @@
+{
+  "kLa_per_h": 200.0,
+  "X0_g_per_L": 0.3,
+  "S0_g_per_L": 5.5,
+  "P0_g_per_L": 0.0,
+  "C0_mg_per_L": 7.0,
+  "V_L": 1.5,
+  "sigma_C_mg_per_L": 0.05,
+  "feed": "none"
+}

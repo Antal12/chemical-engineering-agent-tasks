@@ -1,0 +1,44 @@
+{
+  "validation_run": {
+    "X_final_g_per_L": 16.313668217282473,
+    "S_final_g_per_L": 0.0213243496161764,
+    "P_final_g_per_L": 9.599867083929682,
+    "V_final_L": 1.6560000000000026,
+    "DO_min_mg_per_L": 2.1219535632280833,
+    "t_DO_min_h": 4.941902484143079
+  },
+  "design": {
+    "best_known_PV_g": 48.12354775991357,
+    "best_known_segments": [
+      {
+        "duration_h": 6.32701363757497,
+        "feed_L_per_h": 0.0026419468259283865
+      },
+      {
+        "duration_h": 2.7082505668084176,
+        "feed_L_per_h": 0.016856363417030115
+      },
+      {
+        "duration_h": 4.6627494422605045,
+        "feed_L_per_h": 0.01836317362750196
+      },
+      {
+        "duration_h": 5.1632650522254195,
+        "feed_L_per_h": 0.019839968613682955
+      },
+      {
+        "duration_h": 5.459673572892148,
+        "feed_L_per_h": 0.021418240119003906
+      },
+      {
+        "duration_h": 5.679047728238542,
+        "feed_L_per_h": 0.02312057525209305
+      }
+    ],
+    "source": "design_search.json",
+    "feed_scale_eps": 1e-07,
+    "best_known_DO_min_mg_per_L": 1.4000001199826413,
+    "best_known_V_final_L": 1.9986682334624946,
+    "best_known_S_final_g_per_L": 0.014894552280897725
+  }
+}

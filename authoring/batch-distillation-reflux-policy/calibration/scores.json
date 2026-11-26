@@ -1,0 +1,115 @@
+{
+  "oracle": {
+    "reward": 1,
+    "exit": 0,
+    "failed": [],
+    "messages": {},
+    "wall_s": 3.0
+  },
+  "nop": {
+    "reward": 0,
+    "exit": 0,
+    "failed": [
+      "test_identified_constants",
+      "test_distillate_profile_prediction",
+      "test_end_state_and_timing_prediction",
+      "test_reflux_policy_meets_limits_in_plant",
+      "test_reflux_policy_batch_time_within_gap"
+    ],
+    "messages": {
+      "test_identified_constants": "The test failed in the call phase due to an assertion error",
+      "test_distillate_profile_prediction": "The test failed in the call phase due to an assertion error",
+      "test_end_state_and_timing_prediction": "The test failed in the call phase due to an assertion error",
+      "test_reflux_policy_meets_limits_in_plant": "The test failed in the call phase due to an assertion error",
+      "test_reflux_policy_batch_time_within_gap": "The test failed in the call phase due to an assertion error"
+    },
+    "wall_s": 4.1
+  },
+  "raoult": {
+    "reward": 0,
+    "exit": 0,
+    "failed": [
+      "test_identified_constants",
+      "test_distillate_profile_prediction",
+      "test_end_state_and_timing_prediction",
+      "test_reflux_policy_batch_time_within_gap"
+    ],
+    "messages": {
+      "test_identified_constants": "The test failed in the call phase due to an assertion error",
+      "test_distillate_profile_prediction": "The test failed in the call phase due to an assertion error",
+      "test_end_state_and_timing_prediction": "The test failed in the call phase due to an assertion error",
+      "test_reflux_policy_batch_time_within_gap": "The test failed in the call phase due to an assertion error"
+    },
+    "wall_s": 4.4
+  },
+  "const_alpha": {
+    "reward": 0,
+    "exit": 0,
+    "failed": [
+      "test_identified_constants",
+      "test_distillate_profile_prediction",
+      "test_end_state_and_timing_prediction",
+      "test_reflux_policy_batch_time_within_gap"
+    ],
+    "messages": {
+      "test_identified_constants": "The test failed in the call phase due to an assertion error",
+      "test_distillate_profile_prediction": "The test failed in the call phase due to an assertion error",
+      "test_end_state_and_timing_prediction": "The test failed in the call phase due to an assertion error",
+      "test_reflux_policy_batch_time_within_gap": "The test failed in the call phase due to an assertion error"
+    },
+    "wall_s": 4.1
+  },
+  "ideal_trays": {
+    "reward": 0,
+    "exit": 0,
+    "failed": [
+      "test_identified_constants",
+      "test_distillate_profile_prediction",
+      "test_end_state_and_timing_prediction",
+      "test_reflux_policy_meets_limits_in_plant"
+    ],
+    "messages": {
+      "test_identified_constants": "The test failed in the call phase due to an assertion error",
+      "test_distillate_profile_prediction": "The test failed in the call phase due to an assertion error",
+      "test_end_state_and_timing_prediction": "The test failed in the call phase due to an assertion error",
+      "test_reflux_policy_meets_limits_in_plant": "The test failed in the call phase due to an assertion error"
+    },
+    "wall_s": 4.2
+  },
+  "const_reflux": {
+    "reward": 0,
+    "exit": 0,
+    "failed": [
+      "test_reflux_policy_batch_time_within_gap"
+    ],
+    "messages": {
+      "test_reflux_policy_batch_time_within_gap": "The test failed in the call phase due to an assertion error"
+    },
+    "wall_s": 5.0
+  },
+  "independent": {
+    "reward": 1,
+    "exit": 0,
+    "failed": [],
+    "messages": {},
+    "wall_s": 4.0
+  },
+  "sequential": {
+    "reward": 0,
+    "exit": 0,
+    "failed": [
+      "test_reflux_policy_meets_limits_in_plant"
+    ],
+    "messages": {
+      "test_reflux_policy_meets_limits_in_plant": "The test failed in the call phase due to an assertion error"
+    },
+    "wall_s": 4.3
+  },
+  "sequential_margin": {
+    "reward": 1,
+    "exit": 0,
+    "failed": [],
+    "messages": {},
+    "wall_s": 4.3
+  }
+}

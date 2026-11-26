@@ -1,0 +1,12 @@
+above_tmax_1ulp        reward=0  wall=2.6s  failed: test_program_limits 
+bool_number            reward=0  wall=3.4s  failed: test_identified_constants test_predicted_exit_conversion test_predicted_activity_profile 
+bound_exact            reward=1  wall=4.5s  failed: none
+duplicate_key          reward=0  wall=2.6s  failed: test_program_limits test_program_conversion_and_run_length 
+extra_key              reward=0  wall=2.1s  failed: test_identified_constants test_predicted_exit_conversion test_predicted_activity_profile 
+five_points            reward=0  wall=2.6s  failed: test_program_limits test_program_conversion_and_run_length 
+nan_value              reward=0  wall=3.3s  failed: test_identified_constants test_predicted_exit_conversion test_predicted_activity_profile 
+ramp_1ulp_too_steep    reward=0  wall=2.2s  failed: test_program_limits 
+run_extended_2_day     reward=0  wall=2.8s  failed: test_program_conversion_and_run_length 
+start_not_zero         reward=0  wall=2.3s  failed: test_program_limits test_program_conversion_and_run_length 
+string_number          reward=0  wall=3.1s  failed: test_identified_constants test_predicted_exit_conversion test_predicted_activity_profile 
+symlink_pred           reward=0  wall=4.8s  failed: test_identified_constants test_predicted_exit_conversion test_predicted_activity_profile 

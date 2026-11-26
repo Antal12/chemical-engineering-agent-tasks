@@ -1,0 +1,44 @@
+{
+  "units": "SI unless stated; concentrations c in mol/m3 of gas, loadings q in mol/kg adsorbent, times in h in the CSV files",
+  "adsorbent_bed": {
+    "voidage": 0.4,
+    "bulk_density_kg_per_m3": 450.0,
+    "particle_diameter_m": 0.003
+  },
+  "lab_column": {
+    "length_m": 0.1,
+    "inner_diameter_m": 0.03,
+    "temperature_K": 298.15,
+    "feed_concentration_mol_per_m3": 0.05,
+    "initial_loading_mol_per_kg": 0.0,
+    "runs": {
+      "B1": {
+        "superficial_velocity_m_per_s": 0.1
+      },
+      "B2": {
+        "superficial_velocity_m_per_s": 0.25
+      }
+    }
+  },
+  "plant": {
+    "temperature_K": 318.15,
+    "superficial_velocity_m_per_s": 0.4,
+    "feed_concentration_mol_per_m3": 0.1,
+    "vessel_inner_diameter_m": 2.0
+  },
+  "prediction_column": {
+    "length_m": 0.8,
+    "initial_loading_mol_per_kg": 0.0,
+    "profile_time_h": 4.0
+  },
+  "cycle": {
+    "residual_loading_mol_per_kg": 0.15,
+    "regeneration_time_fixed_h": 2.0,
+    "regeneration_time_per_m_bed_h": 3.0,
+    "min_bed_length_m": 0.1,
+    "max_bed_length_m": 1.2,
+    "max_adsorption_step_h": 24.0,
+    "max_outlet_fraction": 0.05,
+    "max_time_average_outlet_fraction": 0.014
+  }
+}

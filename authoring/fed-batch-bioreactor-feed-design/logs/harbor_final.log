@@ -1,0 +1,35 @@
+Starting trial: fed-batch-bioreactor-feed-design__QYcF5B3
+Task: fed-batch-bioreactor-feed-design
+Agent: oracle
+Environment: docker
+Trials directory: 
+/home/user/portfolio/authoring/fed-batch-bioreactor-feed-design/trials/oracle
+
+Trial completed!
+Trial name: fed-batch-bioreactor-feed-design__QYcF5B3
+Task: sample/fed-batch-bioreactor-feed-design
+Started: 2026-11-26 15:33:02.686722+00:00
+Finished: 2026-11-26 15:36:38.521287+00:00
+Rewards: {'reward': 1.0}
+
+real	3m36.543s
+user	0m2.454s
+sys	0m1.390s
+Starting trial: fed-batch-bioreactor-feed-design__i7Sobgk
+Task: fed-batch-bioreactor-feed-design
+Agent: nop
+Environment: docker
+Trials directory: 
+/home/user/portfolio/authoring/fed-batch-bioreactor-feed-design/trials/nop
+
+Trial completed!
+Trial name: fed-batch-bioreactor-feed-design__i7Sobgk
+Task: sample/fed-batch-bioreactor-feed-design
+Started: 2026-11-26 15:36:39.258898+00:00
+Finished: 2026-11-26 15:37:13.249029+00:00
+Rewards: {'reward': 0.0}
+
+real	0m34.718s
+user	0m2.128s
+sys	0m1.262s
+HARBOR_DONE

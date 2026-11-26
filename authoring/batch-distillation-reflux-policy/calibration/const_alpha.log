@@ -1,0 +1,27 @@
+constant alpha 3.5725165388612887 E 0.4069818423677111
+const_alpha model constants (3.5725165388612887, 0.0, 0.4069818423677111)
+  targets: D_tot = 43.578950 kmol, final xS = 0.063804
+  building xD(xS, R) surrogate
+  start R 2.0-12.0, splits (0.25, 0.25, 0.25): t = 6.245020 h feasible=True
+  start R 2.0-12.0, splits (0.5, 0.25, 0.15): t = 6.245020 h feasible=True
+  start R 3.0-8.0, splits (0.25, 0.25, 0.25): t = 6.245020 h feasible=True
+  start R 3.0-8.0, splits (0.5, 0.25, 0.15): t = 6.245020 h feasible=True
+  start R 4.0-6.0, splits (0.25, 0.25, 0.25): t = 6.245020 h feasible=True
+  start R 4.0-6.0, splits (0.5, 0.25, 0.15): t = 6.245020 h feasible=True
+  start R 1.5-20.0, splits (0.25, 0.25, 0.25): t = 6.245020 h feasible=True
+  start R 1.5-20.0, splits (0.5, 0.25, 0.15): t = 6.245020 h feasible=True
+  exact check: purity 0.95000200 recovery 0.92000200 still 56.421 kmol time 6.245021 h
+{
+ "A12": 0.3466227252631689,
+ "A21": 0.6956302275035289,
+ "E_MV": 0.4069818423677111,
+ "xD_at_Dc_0": 0.9640192366747308,
+ "xD_at_Dc_6": 0.9558210833361753,
+ "xD_at_Dc_12": 0.9422956109296687,
+ "xD_at_Dc_18": 0.9146440810642426,
+ "xD_at_Dc_24": 0.8167871293129446,
+ "xS_end": 0.10152350140946914,
+ "xD_average": 0.9297784967112387,
+ "t_xD_090_h": 2.958079610529862
+}
+{"segments": [{"reflux_ratio": 3.2223033668022976, "end_time_h": 2.2570029901310598}, {"reflux_ratio": 4.5924293657029684, "end_time_h": 3.9328076279623057}, {"reflux_ratio": 6.787099654869734, "end_time_h": 5.215507828572866}, {"reflux_ratio": 10.36910299647392, "end_time_h": 6.245020864887101}]}

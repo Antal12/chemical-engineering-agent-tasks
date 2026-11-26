@@ -1,0 +1,63 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.9, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+test_outputs.py ...FF                                                    [100%]
+
+=================================== FAILURES ===================================
+________________________ test_feed_profile_meets_limits ________________________
+
+    def test_feed_profile_meets_limits():
+        """Re-simulating the submitted profile in the plant model (stiff LSODA, rtol 1e-9, segment by
+        segment, dissolved oxygen checked on the solver steps plus a 200-per-hour grid with a bounded
+        refinement of the minimum) at kLa = kLa_max: C(t) >= 1.40 mg/L for all t in [0, 30 h], final
+        volume (exact sum V0 + sum F_i d_i, V is non-decreasing) <= 2.00 L, and S(30 h) <= 0.50 g/L.
+        A value on a limit is accepted; anything past it is not. Basis: design limits in instruction.md."""
+        segs = _segments()
+        r = _simulate_design(segs)
+        V_end = plant.fed_volume(SPEC["V0_L"], segs)
+        errors = []
+        if not r["DO_min"] >= SPEC["DO_min_mg_per_L"]:
+            errors.append(f"dissolved oxygen falls to {r['DO_min']:.6f} mg/L at t = {r['t_DO_min']:.4f} h "
+                          f"(limit {SPEC['DO_min_mg_per_L']} mg/L)")
+        if not V_end <= SPEC["V_max_L"]:
+            errors.append(f"final volume {V_end:.9f} L exceeds {SPEC['V_max_L']} L")
+        if not r["S"] <= SPEC["S_final_max_g_per_L"]:
+            errors.append(f"final sugar {r['S']:.6f} g/L exceeds {SPEC['S_final_max_g_per_L']} g/L")
+>       assert not errors, "; ".join(errors)
+E       AssertionError: dissolved oxygen falls to 0.012746 mg/L at t = 24.0904 h (limit 1.4 mg/L)
+E       assert not ['dissolved oxygen falls to 0.012746 mg/L at t = 24.0904 h (limit 1.4 mg/L)']
+
+test_outputs.py:198: AssertionError
+__________________________ test_feed_profile_product ___________________________
+
+    def test_feed_profile_product():
+        """Total product P(30 h) * V(30 h) of the re-simulated profile is at least 98.5 % of the
+        best-known value for this design problem (48.12 g, found author-side by multi-start SLSQP on
+        6 segments at the convention constants). Basis: designs from correct optimisation reach
+        99.85 % to 99.88 % of it (reference solution with a 0.3 % DO margin, an independent
+        simplex-search/DO-tracking method, a design with 0.5 % margins on the limits) and an unpolished
+        DO-tracking start with hand-chosen segment lengths 99.3 %, so 1.5 % leaves room for any
+        sensible safety margin; ignoring the oxygen limit, Monod kinetics or a textbook exponential
+        feed fail the limits instead (README calibration)."""
+        segs = _segments()
+        r = _simulate_design(segs)
+        best = EXPECTED["design"]["best_known_PV_g"]
+        PV = r["P"] * r["V"]
+>       assert PV >= (1.0 - PRODUCT_GAP) * best, \
+            f"P*V = {PV:.4f} g is below {(1 - PRODUCT_GAP):.1%} of the best-known {best:.4f} g"
+E       AssertionError: P*V = 37.0267 g is below 98.5% of the best-known 48.1235 g
+E       assert 37.02673686694881 >= ((1.0 - 0.015) * 48.12354775991357)
+
+test_outputs.py:214: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_outputs.py::test_output_files_well_formed
+PASSED test_outputs.py::test_identified_constants
+PASSED test_outputs.py::test_validation_run_predictions
+FAILED test_outputs.py::test_feed_profile_meets_limits - AssertionError: diss...
+FAILED test_outputs.py::test_feed_profile_product - AssertionError: P*V = 37....
+========================= 2 failed, 3 passed in 0.27s ==========================
+0

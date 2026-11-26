@@ -1,0 +1,61 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.9, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+test_outputs.py F...F                                                    [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_identified_constants ___________________________
+
+    def test_identified_constants():
+        """The five constants must match the minimiser of the stated weighted-least-squares
+        convention: k_ref within 0.05 % and kd_ref within 0.9 % (relative), E within 70 J/mol, Ed
+        within 900 J/mol and d within 0.05 (absolute). Basis: half of the one-standard-error
+        uncertainty that the stated lab-data noise puts on each constant, rounded down; correct
+        implementations agree with each other to better than 1e-5 relative."""
+        const, _, _ = _predictions()
+        tol = EXPECTED["tolerances"]["constants"]
+        bad = []
+        for k in CONST_KEYS:
+            ref = CONSTANTS[k]
+            if "rel" in tol[k]:
+                ok = abs(const[k] - ref) <= tol[k]["rel"] * abs(ref)
+            else:
+                ok = abs(const[k] - ref) <= tol[k]["abs"]
+            if not ok:
+                bad.append(f"{k}: {const[k]!r} vs {ref!r} (tolerance {tol[k]})")
+>       assert not bad, "constants outside tolerance: " + "; ".join(bad)
+E       AssertionError: constants outside tolerance: E_J_per_mol: 86182.3086752499 vs 91776.15467659039 (tolerance {'abs': 70.0}); Ed_J_per_mol: 142844.9643147271 vs 147876.69348521327 (tolerance {'abs': 900.0})
+E       assert not ["E_J_per_mol: 86182.3086752499 vs 91776.15467659039 (tolerance {'abs': 70.0})", "Ed_J_per_mol: 142844.9643147271 vs 147876.69348521327 (tolerance {'abs': 900.0})"]
+
+test_outputs.py:145: AssertionError
+____________________ test_program_conversion_and_run_length ____________________
+
+    def test_program_conversion_and_run_length():
+        """Re-simulated in the plant model at the convention constants, the program must keep the exit
+        conversion at or above 0.92 at every instant from day 0 to its end time (samples at most 0.05
+        day apart plus Brent refinement of the deepest local minima; plant numerical error below 1e-9),
+        and its end time (the run length) must be at least 99.0 % of the best-known run length of the
+        stated design problem. Basis: two independent correct design methods reach 0.05 % and 0.11 %
+        below the best-known value with conversion margins of 1e-4 and 2e-4; a margin of 0.001 costs
+        0.5 % and one of 0.002 about 1.0 %; the best 3-point program is 1.4 % short."""
+        t, T = _program()
+        run = plant.ProgramRun(t, T, tuple(CONSTANTS[k] for k in CONST_KEYS), BED)
+        x_min, t_at = run.min_conversion()
+>       assert x_min >= LIM["X_target"], \
+            f"exit conversion falls to {x_min:.6f} < {LIM['X_target']} at day {t_at:.3f}"
+E       AssertionError: exit conversion falls to 0.915150 < 0.92 at day 325.851
+E       assert 0.9151504591355083 >= 0.92
+
+test_outputs.py:198: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_outputs.py::test_predicted_exit_conversion
+PASSED test_outputs.py::test_predicted_activity_profile
+PASSED test_outputs.py::test_program_limits
+FAILED test_outputs.py::test_identified_constants - AssertionError: constants...
+FAILED test_outputs.py::test_program_conversion_and_run_length - AssertionErr...
+========================= 2 failed, 3 passed in 0.28s ==========================
+reward: 0

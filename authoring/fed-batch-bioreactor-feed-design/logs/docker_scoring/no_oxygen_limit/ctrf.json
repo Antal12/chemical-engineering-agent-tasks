@@ -1,0 +1,68 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 4,
+            "failed": 1,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1795707463.0455596,
+            "stop": 1795707463.309283
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_output_files_well_formed",
+                "status": "passed",
+                "duration": 0.0005164869990039733,
+                "start": 1795707463.193385,
+                "stop": 1795707463.1941228,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_identified_constants",
+                "status": "passed",
+                "duration": 0.0003095559986832086,
+                "start": 1795707463.194266,
+                "stop": 1795707463.1947026,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_validation_run_predictions",
+                "status": "passed",
+                "duration": 0.00028758200005540857,
+                "start": 1795707463.194842,
+                "stop": 1795707463.1952894,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_feed_profile_meets_limits",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.048635221000040474,
+                "start": 1795707463.1954067,
+                "stop": 1795707463.2616751,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_feed_profile_meets_limits():\n        \"\"\"Re-simulating the submitted profile in the plant model (stiff LSODA, rtol 1e-9, segment by\n        segment, dissolved oxygen checked on the solver steps plus a 200-per-hour grid with a bounded\n        refinement of the minimum) at kLa = kLa_max: C(t) >= 1.40 mg/L for all t in [0, 30 h], final\n        volume (exact sum V0 + sum F_i d_i, V is non-decreasing) <= 2.00 L, and S(30 h) <= 0.50 g/L.\n        A value on a limit is accepted; anything past it is not. Basis: design limits in instruction.md.\"\"\"\n        segs = _segments()\n        r = _simulate_design(segs)\n        V_end = plant.fed_volume(SPEC[\"V0_L\"], segs)\n        errors = []\n        if not r[\"DO_min\"] >= SPEC[\"DO_min_mg_per_L\"]:\n            errors.append(f\"dissolved oxygen falls to {r['DO_min']:.6f} mg/L at t = {r['t_DO_min']:.4f} h \"\n                          f\"(limit {SPEC['DO_min_mg_per_L']} mg/L)\")\n        if not V_end <= SPEC[\"V_max_L\"]:\n            errors.append(f\"final volume {V_end:.9f} L exceeds {SPEC['V_max_L']} L\")\n        if not r[\"S\"] <= SPEC[\"S_final_max_g_per_L\"]:\n            errors.append(f\"final sugar {r['S']:.6f} g/L exceeds {SPEC['S_final_max_g_per_L']} g/L\")\n>       assert not errors, \"; \".join(errors)\nE       AssertionError: dissolved oxygen falls to 0.367952 mg/L at t = 6.8743 h (limit 1.4 mg/L)\nE       assert not ['dissolved oxygen falls to 0.367952 mg/L at t = 6.8743 h (limit 1.4 mg/L)']\n\ntest_outputs.py:198: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_feed_profile_product",
+                "status": "passed",
+                "duration": 0.04699942699971871,
+                "start": 1795707463.261853,
+                "stop": 1795707463.309038,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            }
+        ]
+    }
+}

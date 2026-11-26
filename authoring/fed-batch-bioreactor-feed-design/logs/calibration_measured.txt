@@ -1,0 +1,28 @@
+oracle_harbor | const max max 0.0e+00
+   val max 2.7e-15
+   design DO 1.4042 at 6.16 V 1.99707 S 0.0146 PV 48.052 (99.85%)
+monod | const max {'mu_max_per_h': -0.6698, 'K_i_g_per_L': 23761.0482, 'Y_xs_g_per_g': -0.8776, 'alpha_g_per_g': -0.8822, 'beta_g_per_g_h': 0.6573}
+   val {'X_final_g_per_L': -0.8096, 'S_final_g_per_L': 2.8432, 'P_final_g_per_L': -0.7906, 'V_final_L': -0.0, 'DO_min_mg_per_L': 3.9795, 't_DO_min_h': 19.0581}
+   design DO 0.0151 at 23.59 V 2.00000 S 0.0071 PV 40.553 (84.27%)
+no_oxygen_limit | const max max 4.4e-07
+   val max 5.1e-08
+   design DO 0.3680 at 6.87 V 2.00000 S 0.0125 PV 48.547 (100.88%)
+textbook_exponential | const max max 4.4e-07
+   val max 5.1e-08
+   design DO 0.0127 at 24.09 V 2.00000 S -0.0000 PV 37.027 (76.94%)
+unweighted_fit | const max {'mu_max_per_h': -0.0003, 'K_i_g_per_L': 0.0153, 'Y_xs_g_per_g': 0.0482, 'alpha_g_per_g': 0.4107, 'beta_g_per_g_h': -1.0}
+   val {'X_final_g_per_L': 0.132, 'S_final_g_per_L': 0.1257, 'P_final_g_per_L': -0.1753, 'V_final_L': -0.0, 'DO_min_mg_per_L': -0.399, 't_DO_min_h': 14.9589}
+   design DO 1.3999 at 6.08 V 1.93648 S 0.0128 PV 42.874 (89.09%)
+greedy_equal_segments | const max max 4.4e-07
+   val max 5.1e-08
+   design DO 1.4042 at 6.33 V 1.98883 S 0.0153 PV 47.166 (98.01%)
+margin_design | const max max 4.4e-07
+   val max 5.1e-08
+   design DO 1.4070 at 6.94 V 1.99801 S 0.0149 PV 48.066 (99.88%)
+independent | const max max 1.0e-07
+   val max 2.2e-08
+   design DO 1.4042 at 23.29 V 1.99707 S 0.0146 PV 48.051 (99.85%)
+monod Smax 34.8 at 8.5 h; C<1.40 for 14.8 h; first F 0.0160 for 16.73 h
+textbook_exponential Smax 44.7 at 15.0 h; C<1.40 for 18.2 h; first F 0.0000 for 5.00 h
+no_oxygen_limit Smax 8.0 at 0.0 h; C<1.40 for 8.1 h; first F 0.0000 for 4.46 h
+unweighted_fit Smax 8.0 at 0.0 h; C<1.40 for 0.0 h; first F 0.0000 for 4.40 h

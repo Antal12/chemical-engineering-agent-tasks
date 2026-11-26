@@ -1,0 +1,77 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.9, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+test_outputs.py ...FF                                                    [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_program_limits ______________________________
+
+    def test_program_limits():
+        """The temperature program must have 2 to 4 points starting at day 0 with strictly increasing
+        times, every point within T_min = 630 K and T_max = 700 K, and every segment within the ramp
+        limit |T[i+1] - T[i]| <= 0.30 * (t[i+1] - t[i]) evaluated in double precision. Exact limits:
+        a value on a bound is allowed, one past it is not."""
+>       t, T = _program()
+               ^^^^^^^^^^
+
+test_outputs.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _program():
+        """The submitted program as two lists, after the structural requirements: 2 to 4 points,
+        t0 = 0 exactly, strictly increasing times, end time at most the stated maximum."""
+        doc = _load_json(PROGRAM)
+        assert isinstance(doc, dict) and sorted(doc) == ["temperature_K", "time_day"], \
+            "temperature_program.json must have exactly the keys time_day and temperature_K"
+        t, T = doc["time_day"], doc["temperature_K"]
+        assert isinstance(t, list) and isinstance(T, list), "time_day and temperature_K must be arrays"
+        assert len(t) == len(T), "time_day and temperature_K must have the same length"
+>       assert 2 <= len(t) <= LIM["max_points"], f"the program must have 2 to {LIM['max_points']} points"
+E       AssertionError: the program must have 2 to 4 points
+E       assert 5 <= 4
+E        +  where 5 = len([0.0, 57.32189698354471, 114.64379396708942, 205.48473465697214, 321.6514975172149])
+
+test_outputs.py:116: AssertionError
+____________________ test_program_conversion_and_run_length ____________________
+
+    def test_program_conversion_and_run_length():
+        """Re-simulated in the plant model at the convention constants, the program must keep the exit
+        conversion at or above 0.92 at every instant from day 0 to its end time (samples at most 0.05
+        day apart plus Brent refinement of the deepest local minima; plant numerical error below 1e-9),
+        and its end time (the run length) must be at least 99.0 % of the best-known run length of the
+        stated design problem. Basis: two independent correct design methods reach 0.05 % and 0.11 %
+        below the best-known value with conversion margins of 1e-4 and 2e-4; a margin of 0.001 costs
+        0.5 % and one of 0.002 about 1.0 %; the best 3-point program is 1.4 % short."""
+>       t, T = _program()
+               ^^^^^^^^^^
+
+test_outputs.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _program():
+        """The submitted program as two lists, after the structural requirements: 2 to 4 points,
+        t0 = 0 exactly, strictly increasing times, end time at most the stated maximum."""
+        doc = _load_json(PROGRAM)
+        assert isinstance(doc, dict) and sorted(doc) == ["temperature_K", "time_day"], \
+            "temperature_program.json must have exactly the keys time_day and temperature_K"
+        t, T = doc["time_day"], doc["temperature_K"]
+        assert isinstance(t, list) and isinstance(T, list), "time_day and temperature_K must be arrays"
+        assert len(t) == len(T), "time_day and temperature_K must have the same length"
+>       assert 2 <= len(t) <= LIM["max_points"], f"the program must have 2 to {LIM['max_points']} points"
+E       AssertionError: the program must have 2 to 4 points
+E       assert 5 <= 4
+E        +  where 5 = len([0.0, 57.32189698354471, 114.64379396708942, 205.48473465697214, 321.6514975172149])
+
+test_outputs.py:116: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_outputs.py::test_identified_constants
+PASSED test_outputs.py::test_predicted_exit_conversion
+PASSED test_outputs.py::test_predicted_activity_profile
+FAILED test_outputs.py::test_program_limits - AssertionError: the program mus...
+FAILED test_outputs.py::test_program_conversion_and_run_length - AssertionErr...
+========================= 2 failed, 3 passed in 0.22s ==========================
+reward: 0

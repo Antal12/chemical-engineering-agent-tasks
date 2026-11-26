@@ -1,0 +1,37 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.9, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+test_outputs.py ...F.                                                    [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_program_limits ______________________________
+
+    def test_program_limits():
+        """The temperature program must have 2 to 4 points starting at day 0 with strictly increasing
+        times, every point within T_min = 630 K and T_max = 700 K, and every segment within the ramp
+        limit |T[i+1] - T[i]| <= 0.30 * (t[i+1] - t[i]) evaluated in double precision. Exact limits:
+        a value on a bound is allowed, one past it is not."""
+        t, T = _program()
+        for i, v in enumerate(T):
+            assert LIM["T_min_K"] <= v <= LIM["T_max_K"], f"temperature_K[{i}] = {v!r} outside limits"
+        r = LIM["max_ramp_K_per_day"]
+        for i in range(len(t) - 1):
+>           assert abs(T[i + 1] - T[i]) <= r * (t[i + 1] - t[i]), \
+                f"segment {i} ramps faster than {r} K/day"
+E           AssertionError: segment 2 ramps faster than 0.3 K/day
+E           assert 34.85002885807285 <= (0.3 * (321.6514975172149 - 205.48473465697214))
+E            +  where 34.85002885807285 = abs((700.0 - 665.1499711419272))
+
+test_outputs.py:183: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_outputs.py::test_identified_constants
+PASSED test_outputs.py::test_predicted_exit_conversion
+PASSED test_outputs.py::test_predicted_activity_profile
+PASSED test_outputs.py::test_program_conversion_and_run_length
+FAILED test_outputs.py::test_program_limits - AssertionError: segment 2 ramps...
+========================= 1 failed, 4 passed in 0.24s ==========================
+reward: 0

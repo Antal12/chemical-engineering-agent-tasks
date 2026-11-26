@@ -1,0 +1,17 @@
+{
+  "description": "Fed-batch run in the stirred tank with air sparging at a fixed kLa. Feed sugar concentration S_F. Feed is piecewise constant; segments run back to back from t = 0.",
+  "kLa_per_h": 250.0,
+  "S_F_g_per_L": 500.0,
+  "X0_g_per_L": 0.25,
+  "S0_g_per_L": 8.0,
+  "P0_g_per_L": 0.0,
+  "C0_mg_per_L": 7.0,
+  "V0_L": 1.5,
+  "segments": [
+    {"duration_h": 6.0, "feed_L_per_h": 0.0},
+    {"duration_h": 6.0, "feed_L_per_h": 0.006},
+    {"duration_h": 6.0, "feed_L_per_h": 0.009},
+    {"duration_h": 6.0, "feed_L_per_h": 0.011}
+  ],
+  "final_time_h": 24.0
+}

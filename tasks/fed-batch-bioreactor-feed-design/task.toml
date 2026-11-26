@@ -1,0 +1,36 @@
+schema_version = "1.4"
+
+# Files uploaded from the agent container to the separate verifier container.
+artifacts = ["/root/results/predictions.json", "/root/results/feed_profile.json"]
+
+[task]
+name = "sample/fed-batch-bioreactor-feed-design"
+description = "Identify Haldane growth and Luedeking-Piret product kinetics of an aerobic microbial culture from noisy batch and dissolved-oxygen data under a stated weighted-least-squares convention, predict a validation fed-batch run including its dissolved-oxygen minimum, and design a six-segment feed profile that maximises total product under oxygen-transfer, volume and residual-sugar limits."
+version = "1.0.0"
+keywords = ["bioreactor", "fed-batch", "haldane-kinetics", "substrate-inhibition", "luedeking-piret", "oxygen-transfer", "kla", "dissolved-oxygen", "parameter-estimation", "weighted-least-squares", "stiff-ode", "dynamic-optimization", "feed-profile-design", "biochemical-engineering"]
+
+[metadata]
+domain = "engineering-sciences"
+category = "chemical-engineering"
+subcategory = "biochemical reaction engineering"
+reward_type = "binary"
+
+[verifier]
+timeout_sec = 600
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 1024
+
+[agent]
+timeout_sec = 7200
+network_mode = "public"
+
+[environment]
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "public"

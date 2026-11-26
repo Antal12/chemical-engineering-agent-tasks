@@ -1,0 +1,36 @@
+schema_version = "1.4"
+
+# Files uploaded from the agent container to the separate verifier container.
+artifacts = ["/root/results/predictions.json", "/root/results/design.json"]
+
+[task]
+name = "sample/adsorption-column-cycle-design"
+description = "Identify Langmuir, van 't Hoff and linear-driving-force constants of a solvent-vapour adsorbent from noisy isotherm and lab breakthrough data with an axially dispersed column model, predict breakthrough and the loading front of a warmer plant column, and size a two-bed swing cycle that meets instantaneous and time-averaged outlet limits at near-best adsorbent productivity."
+version = "1.0.0"
+keywords = ["adsorption", "fixed-bed", "breakthrough-curve", "linear-driving-force", "langmuir-isotherm", "van-t-hoff", "axial-dispersion", "danckwerts", "method-of-lines", "parameter-estimation", "weighted-least-squares", "swing-adsorption", "cycle-design", "voc-abatement"]
+
+[metadata]
+domain = "engineering-sciences"
+category = "chemical-engineering"
+subcategory = "adsorption and separation processes"
+reward_type = "binary"
+
+[verifier]
+timeout_sec = 600
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 2048
+
+[agent]
+timeout_sec = 7200
+network_mode = "public"
+
+[environment]
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "public"

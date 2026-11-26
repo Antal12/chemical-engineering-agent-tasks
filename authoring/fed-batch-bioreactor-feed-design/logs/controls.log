@@ -1,0 +1,44 @@
+=== control_monod
+monod start [0.4, 0.4, 0.2, 0.02] [0.19125138 0.05754373 0.16821491 0.03739529] 231487.91261272194
+monod start [0.55, 0.47, 0.3, 0.04] [0.19138173 0.05768053 0.03625667 0.06231053] 231485.51125607544
+monod start [0.25, 0.6, 0.1, 0.02] [0.19134186 0.05763903 0.07752589 0.05450882] 231485.82150576037
+Monod-model design P*V (own model): 10.85973406666973
+monod written /home/user/portfolio/authoring/fed-batch-bioreactor-feed-design/controls/out/monod
+
+real	2m10.439s
+user	2m9.635s
+sys	0m0.121s
+=== control_no_oxygen_limit
+design without DO limit, P*V (own model): 48.54650638752913
+no_oxygen_limit written /home/user/portfolio/authoring/fed-batch-bioreactor-feed-design/controls/out/no_oxygen_limit
+
+real	2m46.196s
+user	2m45.741s
+sys	0m0.183s
+=== control_textbook_exponential
+textbook_exponential written /home/user/portfolio/authoring/fed-batch-bioreactor-feed-design/controls/out/textbook_exponential
+
+real	0m2.674s
+user	0m2.943s
+sys	0m0.260s
+=== control_unweighted_fit
+unweighted fit {'mu_max': 0.5794836797397298, 'K_i': 42.729418393613955, 'Y_xs': 0.493747671791547, 'alpha': 0.43403796159576424, 'beta': 1.6050625860540329e-12}
+unweighted_fit written /home/user/portfolio/authoring/fed-batch-bioreactor-feed-design/controls/out/unweighted_fit
+
+real	2m12.265s
+user	2m11.584s
+sys	0m0.271s
+=== control_greedy_equal_segments
+greedy equal segments P*V: 47.16639450592629
+greedy_equal_segments written /home/user/portfolio/authoring/fed-batch-bioreactor-feed-design/controls/out/greedy_equal_segments
+
+real	0m3.573s
+user	0m3.857s
+sys	0m0.252s
+margin 0.5 % design P*V (model): 48.066448230817315
+margin_design written /home/user/portfolio/authoring/fed-batch-bioreactor-feed-design/controls/out/margin_design
+
+real	7m37.089s
+user	7m29.841s
+sys	0m5.961s
+ALLDONE

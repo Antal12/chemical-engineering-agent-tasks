@@ -1,0 +1,36 @@
+schema_version = "1.4"
+
+# Files uploaded from the agent container to the separate checking container.
+artifacts = ["/root/results/predictions.json", "/root/results/temperature_program.json"]
+
+[task]
+name = "sample/fixed-bed-deactivation-campaign"
+description = "Identify parallel-fouling deactivation kinetics of a gas-phase fixed-bed catalyst from noisy laboratory conversion data at several temperatures and feed concentrations, predict the conversion and the moving activity front of an industrial bed under an operating plan, and design a ramp-limited temperature-on-stream program that keeps the exit conversion on target for a near-maximal run length."
+version = "1.0.0"
+keywords = ["catalyst-deactivation", "parallel-fouling", "coking", "fixed-bed-reactor", "plug-flow", "method-of-lines", "parameter-estimation", "weighted-least-squares", "arrhenius", "temperature-programming", "run-length-optimization", "dynamic-optimization", "chemical-reaction-engineering"]
+
+[metadata]
+domain = "engineering-sciences"
+category = "chemical-engineering"
+subcategory = "chemical reaction engineering"
+reward_type = "binary"
+
+[verifier]
+timeout_sec = 600
+environment_mode = "separate"
+network_mode = "no-network"
+
+[verifier.environment]
+network_mode = "no-network"
+cpus = 1
+memory_mb = 1024
+
+[agent]
+timeout_sec = 7200
+network_mode = "public"
+
+[environment]
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+network_mode = "public"

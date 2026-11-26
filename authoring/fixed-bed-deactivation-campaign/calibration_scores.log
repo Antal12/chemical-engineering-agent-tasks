@@ -1,0 +1,11 @@
+oracle_local           reward=1  wall=4.2s  failed: none
+independent            reward=1  wall=3.5s  failed: none
+no_output              reward=0  wall=3.2s  failed: test_identified_constants test_predicted_exit_conversion test_predicted_activity_profile test_program_limits test_program_conversion_and_run_length 
+uniform                reward=0  wall=3.5s  failed: test_identified_constants test_predicted_exit_conversion test_predicted_activity_profile test_program_conversion_and_run_length 
+lumped                 reward=0  wall=2.9s  failed: test_identified_constants test_predicted_exit_conversion test_predicted_activity_profile test_program_conversion_and_run_length 
+lumped_lab             reward=0  wall=2.9s  failed: test_identified_constants test_predicted_exit_conversion test_predicted_activity_profile test_program_conversion_and_run_length 
+fixed_gas              reward=0  wall=3.1s  failed: test_identified_constants test_program_conversion_and_run_length 
+tmax_hold              reward=0  wall=3.2s  failed: test_program_conversion_and_run_length 
+constant_T             reward=0  wall=2.5s  failed: test_program_conversion_and_run_length 
+single_ramp            reward=0  wall=6.3s  failed: test_program_conversion_and_run_length 
+three_point            reward=0  wall=3.8s  failed: test_program_conversion_and_run_length 

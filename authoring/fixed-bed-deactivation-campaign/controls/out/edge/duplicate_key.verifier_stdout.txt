@@ -1,0 +1,103 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.9, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+test_outputs.py ...FF                                                    [100%]
+
+=================================== FAILURES ===================================
+_____________________________ test_program_limits ______________________________
+
+    def test_program_limits():
+        """The temperature program must have 2 to 4 points starting at day 0 with strictly increasing
+        times, every point within T_min = 630 K and T_max = 700 K, and every segment within the ramp
+        limit |T[i+1] - T[i]| <= 0.30 * (t[i+1] - t[i]) evaluated in double precision. Exact limits:
+        a value on a bound is allowed, one past it is not."""
+>       t, T = _program()
+               ^^^^^^^^^^
+
+test_outputs.py:178: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_outputs.py:110: in _program
+    doc = _load_json(PROGRAM)
+          ^^^^^^^^^^^^^^^^^^^
+test_outputs.py:78: in _load_json
+    return json.loads(text, parse_constant=_no_constants, object_pairs_hook=_no_duplicates)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/json/__init__.py:359: in loads
+    return cls(**kw).decode(s)
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/json/decoder.py:353: in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+pairs = [('time_day', [0.0, 114.64379396708942, 205.48473465697214, 321.6514975172149]), ('time_day', [0.0, 114.64379396708942..., 321.6514975172149]), ('temperature_K', [639.2963136620122, 651.4595478046405, 665.1499711419272, 699.9999999999999])]
+
+    def _no_duplicates(pairs):
+        keys = [k for k, _ in pairs]
+>       assert len(keys) == len(set(keys)), f"duplicate keys in {keys}"
+E       AssertionError: duplicate keys in ['time_day', 'time_day', 'temperature_K']
+E       assert 3 == 2
+E        +  where 3 = len(['time_day', 'time_day', 'temperature_K'])
+E        +  and   2 = len({'temperature_K', 'time_day'})
+E        +    where {'temperature_K', 'time_day'} = set(['time_day', 'time_day', 'temperature_K'])
+
+test_outputs.py:67: AssertionError
+____________________ test_program_conversion_and_run_length ____________________
+
+    def test_program_conversion_and_run_length():
+        """Re-simulated in the plant model at the convention constants, the program must keep the exit
+        conversion at or above 0.92 at every instant from day 0 to its end time (samples at most 0.05
+        day apart plus Brent refinement of the deepest local minima; plant numerical error below 1e-9),
+        and its end time (the run length) must be at least 99.0 % of the best-known run length of the
+        stated design problem. Basis: two independent correct design methods reach 0.05 % and 0.11 %
+        below the best-known value with conversion margins of 1e-4 and 2e-4; a margin of 0.001 costs
+        0.5 % and one of 0.002 about 1.0 %; the best 3-point program is 1.4 % short."""
+>       t, T = _program()
+               ^^^^^^^^^^
+
+test_outputs.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_outputs.py:110: in _program
+    doc = _load_json(PROGRAM)
+          ^^^^^^^^^^^^^^^^^^^
+test_outputs.py:78: in _load_json
+    return json.loads(text, parse_constant=_no_constants, object_pairs_hook=_no_duplicates)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/json/__init__.py:359: in loads
+    return cls(**kw).decode(s)
+           ^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/json/decoder.py:337: in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+/usr/local/lib/python3.11/json/decoder.py:353: in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+pairs = [('time_day', [0.0, 114.64379396708942, 205.48473465697214, 321.6514975172149]), ('time_day', [0.0, 114.64379396708942..., 321.6514975172149]), ('temperature_K', [639.2963136620122, 651.4595478046405, 665.1499711419272, 699.9999999999999])]
+
+    def _no_duplicates(pairs):
+        keys = [k for k, _ in pairs]
+>       assert len(keys) == len(set(keys)), f"duplicate keys in {keys}"
+E       AssertionError: duplicate keys in ['time_day', 'time_day', 'temperature_K']
+E       assert 3 == 2
+E        +  where 3 = len(['time_day', 'time_day', 'temperature_K'])
+E        +  and   2 = len({'temperature_K', 'time_day'})
+E        +    where {'temperature_K', 'time_day'} = set(['time_day', 'time_day', 'temperature_K'])
+
+test_outputs.py:67: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_outputs.py::test_identified_constants
+PASSED test_outputs.py::test_predicted_exit_conversion
+PASSED test_outputs.py::test_predicted_activity_profile
+FAILED test_outputs.py::test_program_limits - AssertionError: duplicate keys ...
+FAILED test_outputs.py::test_program_conversion_and_run_length - AssertionErr...
+========================= 2 failed, 3 passed in 0.22s ==========================
+reward: 0

@@ -1,0 +1,45 @@
+{
+  "limits": {
+    "X_target": 0.92,
+    "T_min_K": 630.0,
+    "T_max_K": 700.0,
+    "max_ramp_K_per_day": 0.3,
+    "max_points": 4,
+    "max_end_time_day": 1000.0
+  },
+  "industrial_bed": {
+    "bed": {
+      "length_m": 5.5,
+      "diameter_m": 2.8,
+      "bulk_density_kg_m3": 720.0
+    },
+    "feed": {
+      "total_molar_flow_mol_s": 260.0,
+      "pressure_bar": 10.0,
+      "y_A": 0.35
+    }
+  },
+  "best_known": {
+    "time_day": [
+      0.0,
+      114.69649076643816,
+      205.57343493785675,
+      321.80503666463767
+    ],
+    "temperature_K": [
+      639.2768579398015,
+      651.4399214293344,
+      665.1305194819657,
+      700.0
+    ],
+    "run_length_day": 321.80503666463767,
+    "min_conversion": 0.9200000063671685
+  },
+  "required_fraction_of_best": 0.99,
+  "required_run_length_day": 318.5869862979913,
+  "comparison": {
+    "2_point_optimum_day": 285.62182504842343,
+    "3_point_optimum_day": 317.39799940966896
+  },
+  "fresh_bed_minimum_temperature_K": 639.2768559948191
+}

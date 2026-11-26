@@ -1,0 +1,30 @@
+{
+  "convention_constants": {
+    "k_ref_m3_per_kg_s": 0.00019032272336861618,
+    "E_J_per_mol": 91776.15467659039,
+    "kd_ref_per_day": 0.0015198605798982117,
+    "Ed_J_per_mol": 147876.69348521327,
+    "d": 1.5496069889087425
+  },
+  "weighted_sum_of_squares": 430.61869898808266,
+  "n_points": 414,
+  "one_sigma": {
+    "k_ref_m3_per_kg_s": {
+      "rel": 0.0011769533724497443
+    },
+    "E_J_per_mol": {
+      "abs": 154.089247311003
+    },
+    "kd_ref_per_day": {
+      "rel": 0.018099582912608304
+    },
+    "Ed_J_per_mol": {
+      "abs": 1923.4448473116286
+    },
+    "d": {
+      "abs": 0.11214656413088374
+    }
+  },
+  "starts_max_relative_disagreement": 1.1097482323896415e-07,
+  "grid_800_vs_400_max_relative": 1.1489192273354452e-07
+}

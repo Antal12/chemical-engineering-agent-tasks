@@ -1,0 +1,39 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.9, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+test_outputs.py ....F                                                    [100%]
+
+=================================== FAILURES ===================================
+____________________ test_program_conversion_and_run_length ____________________
+
+    def test_program_conversion_and_run_length():
+        """Re-simulated in the plant model at the convention constants, the program must keep the exit
+        conversion at or above 0.92 at every instant from day 0 to its end time (samples at most 0.05
+        day apart plus Brent refinement of the deepest local minima; plant numerical error below 1e-9),
+        and its end time (the run length) must be at least 99.0 % of the best-known run length of the
+        stated design problem. Basis: two independent correct design methods reach 0.05 % and 0.11 %
+        below the best-known value with conversion margins of 1e-4 and 2e-4; a margin of 0.001 costs
+        0.5 % and one of 0.002 about 1.0 %; the best 3-point program is 1.4 % short."""
+        t, T = _program()
+        run = plant.ProgramRun(t, T, tuple(CONSTANTS[k] for k in CONST_KEYS), BED)
+        x_min, t_at = run.min_conversion()
+        assert x_min >= LIM["X_target"], \
+            f"exit conversion falls to {x_min:.6f} < {LIM['X_target']} at day {t_at:.3f}"
+        need = DESIGN["required_run_length_day"]
+>       assert t[-1] >= need, f"run length {t[-1]:.3f} days is below the required {need:.3f} days"
+E       AssertionError: run length 317.243 days is below the required 318.587 days
+E       assert 317.24316783841584 >= 318.5869862979913
+
+test_outputs.py:201: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_outputs.py::test_identified_constants
+PASSED test_outputs.py::test_predicted_exit_conversion
+PASSED test_outputs.py::test_predicted_activity_profile
+PASSED test_outputs.py::test_program_limits
+FAILED test_outputs.py::test_program_conversion_and_run_length - AssertionErr...
+========================= 1 failed, 4 passed in 0.34s ==========================
+reward: 0

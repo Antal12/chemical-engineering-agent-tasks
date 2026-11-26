@@ -1,0 +1,22 @@
+starts ready 19
+1 48.087567090901565 False Optimization terminated successfully 60
+0 48.08756656277295 False Optimization terminated successfully 65
+2 48.08756088133633 False Optimization terminated successfully 107
+3 48.08756536891488 False Positive directional derivative for linesearch 168
+5 46.80093029632459 False Optimization terminated successfully 49
+4 48.12355204256452 False Positive directional derivative for linesearch 173
+7 22.297208471100102 True Positive directional derivative for linesearch 61
+6 48.12355044208293 False Optimization terminated successfully 169
+9 47.61875499929404 False Optimization terminated successfully 75
+8 196.35968169374425 False Positive directional derivative for linesearch 147
+11 47.34531988889694 False Positive directional derivative for linesearch 95
+10 48.12355215598996 False Positive directional derivative for linesearch 137
+13 420.2851899014133 False Positive directional derivative for linesearch 50
+12 48.08756542194265 False Optimization terminated successfully 101
+14 47.61875514216728 True Optimization terminated successfully 124
+15 439.9931253226209 False Positive directional derivative for linesearch 137
+16 45.25915589568363 False Positive directional derivative for linesearch 44
+18 48.12355210511797 False Positive directional derivative for linesearch 155
+17 46.80092948884314 False Iteration limit reached 198
+best 47.61875514216728 [{'duration_h': 6.339694638943372, 'feed_L_per_h': 0.0026419470866871205}, {'duration_h': 3.7673794285741606, 'feed_L_per_h': 0.016915490655971425}, {'duration_h': 1.725544055924322e-11, 'feed_L_per_h': 0.035619432673402576}, {'duration_h': 6.115881708179654, 'feed_L_per_h': 0.018704488454004357}, {'duration_h': 6.703528946334391, 'feed_L_per_h': 0.02057553984819457}, {'duration_h': 7.073515277951171, 'feed_L_per_h': 0.022623291836008}]
+DONE

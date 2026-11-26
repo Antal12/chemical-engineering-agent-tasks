@@ -1,0 +1,131 @@
+============================= test session starts ==============================
+platform linux -- Python 3.11.9, pytest-8.4.1, pluggy-1.6.0
+rootdir: /tests
+plugins: json-ctrf-0.3.5
+collected 5 items
+
+test_outputs.py FFF..                                                    [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_identified_constants ___________________________
+
+    def test_identified_constants():
+        """The five constants must match the minimiser of the stated weighted-least-squares
+        convention: k_ref within 0.05 % and kd_ref within 0.9 % (relative), E within 70 J/mol, Ed
+        within 900 J/mol and d within 0.05 (absolute). Basis: half of the one-standard-error
+        uncertainty that the stated lab-data noise puts on each constant, rounded down; correct
+        implementations agree with each other to better than 1e-5 relative."""
+>       const, _, _ = _predictions()
+                      ^^^^^^^^^^^^^^
+
+test_outputs.py:134: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_outputs.py:98: in _predictions
+    doc = _load_json(PREDICTIONS)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+test_outputs.py:72: in _load_json
+    raw = _read_artifact(path)
+          ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/root/results/predictions.json')
+
+    def _read_artifact(path):
+        """Bytes of an artifact that must be a regular file: lstat rejects a symbolic link, the file
+        is opened with O_NOFOLLOW and fstat must again show a regular file."""
+        try:
+            st = os.lstat(path)
+        except FileNotFoundError:
+            raise AssertionError(f"missing {path}")
+>       assert not stat.S_ISLNK(st.st_mode), f"{path} is a symbolic link"
+E       AssertionError: /root/results/predictions.json is a symbolic link
+E       assert not True
+E        +  where True = <built-in function S_ISLNK>(41471)
+E        +    where <built-in function S_ISLNK> = stat.S_ISLNK
+E        +    and   41471 = os.stat_result(st_mode=41471, st_ino=935994, st_dev=65024, st_nlink=1, st_uid=0, st_gid=0, st_size=26, st_atime=1795703109, st_mtime=1795703109, st_ctime=1795703109).st_mode
+
+test_outputs.py:49: AssertionError
+________________________ test_predicted_exit_conversion ________________________
+
+    def test_predicted_exit_conversion():
+        """Exit conversion of the industrial bed under the stated operating plan at days 0, 90, 180,
+        270 and 300 must be within 0.001, 0.001, 0.002, 0.006 and 0.01 (absolute) of the model at the
+        convention constants. Basis: half of the propagated one-standard-error noise uncertainty of
+        each prediction, rounded down, but never below 0.001 (over 100x the numerical spread between
+        correct methods)."""
+>       _, X, _ = _predictions()
+                  ^^^^^^^^^^^^^^
+
+test_outputs.py:154: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_outputs.py:98: in _predictions
+    doc = _load_json(PREDICTIONS)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+test_outputs.py:72: in _load_json
+    raw = _read_artifact(path)
+          ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/root/results/predictions.json')
+
+    def _read_artifact(path):
+        """Bytes of an artifact that must be a regular file: lstat rejects a symbolic link, the file
+        is opened with O_NOFOLLOW and fstat must again show a regular file."""
+        try:
+            st = os.lstat(path)
+        except FileNotFoundError:
+            raise AssertionError(f"missing {path}")
+>       assert not stat.S_ISLNK(st.st_mode), f"{path} is a symbolic link"
+E       AssertionError: /root/results/predictions.json is a symbolic link
+E       assert not True
+E        +  where True = <built-in function S_ISLNK>(41471)
+E        +    where <built-in function S_ISLNK> = stat.S_ISLNK
+E        +    and   41471 = os.stat_result(st_mode=41471, st_ino=935994, st_dev=65024, st_nlink=1, st_uid=0, st_gid=0, st_size=26, st_atime=1795703109, st_mtime=1795703109, st_ctime=1795703109).st_mode
+
+test_outputs.py:49: AssertionError
+_______________________ test_predicted_activity_profile ________________________
+
+    def test_predicted_activity_profile():
+        """Catalyst activity at the bed inlet (z = 0), middle (z = L/2) and outlet (z = L) at the end
+        of the operating plan (day 300) must be within 0.009, 0.01 and 0.01 (absolute) of the model at
+        the convention constants. Basis: half of the propagated one-standard-error noise uncertainty,
+        rounded down. A model that misplaces the deactivation front misses these by 0.1 or more."""
+>       _, _, a = _predictions()
+                  ^^^^^^^^^^^^^^
+
+test_outputs.py:166: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+test_outputs.py:98: in _predictions
+    doc = _load_json(PREDICTIONS)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+test_outputs.py:72: in _load_json
+    raw = _read_artifact(path)
+          ^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+path = PosixPath('/root/results/predictions.json')
+
+    def _read_artifact(path):
+        """Bytes of an artifact that must be a regular file: lstat rejects a symbolic link, the file
+        is opened with O_NOFOLLOW and fstat must again show a regular file."""
+        try:
+            st = os.lstat(path)
+        except FileNotFoundError:
+            raise AssertionError(f"missing {path}")
+>       assert not stat.S_ISLNK(st.st_mode), f"{path} is a symbolic link"
+E       AssertionError: /root/results/predictions.json is a symbolic link
+E       assert not True
+E        +  where True = <built-in function S_ISLNK>(41471)
+E        +    where <built-in function S_ISLNK> = stat.S_ISLNK
+E        +    and   41471 = os.stat_result(st_mode=41471, st_ino=935994, st_dev=65024, st_nlink=1, st_uid=0, st_gid=0, st_size=26, st_atime=1795703109, st_mtime=1795703109, st_ctime=1795703109).st_mode
+
+test_outputs.py:49: AssertionError
+==================================== PASSES ====================================
+=========================== short test summary info ============================
+PASSED test_outputs.py::test_program_limits
+PASSED test_outputs.py::test_program_conversion_and_run_length
+FAILED test_outputs.py::test_identified_constants - AssertionError: /root/res...
+FAILED test_outputs.py::test_predicted_exit_conversion - AssertionError: /roo...
+FAILED test_outputs.py::test_predicted_activity_profile - AssertionError: /ro...
+========================= 3 failed, 2 passed in 0.30s ==========================
+reward: 0

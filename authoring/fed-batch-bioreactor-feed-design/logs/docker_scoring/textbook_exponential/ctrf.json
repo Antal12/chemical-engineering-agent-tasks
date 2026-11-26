@@ -1,0 +1,71 @@
+{
+    "results": {
+        "tool": {
+            "name": "pytest",
+            "version": "8.4.1"
+        },
+        "summary": {
+            "tests": 5,
+            "passed": 3,
+            "failed": 2,
+            "skipped": 0,
+            "pending": 0,
+            "other": 0,
+            "start": 1795707466.8197587,
+            "stop": 1795707467.08994
+        },
+        "tests": [
+            {
+                "name": "test_outputs.py::test_output_files_well_formed",
+                "status": "passed",
+                "duration": 0.000437921000411734,
+                "start": 1795707466.961727,
+                "stop": 1795707466.962315,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_identified_constants",
+                "status": "passed",
+                "duration": 0.0003012099996340112,
+                "start": 1795707466.9624395,
+                "stop": 1795707466.962838,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_validation_run_predictions",
+                "status": "passed",
+                "duration": 0.00030619200060755247,
+                "start": 1795707466.962955,
+                "stop": 1795707466.963379,
+                "retries": 0,
+                "file_path": "test_outputs.py"
+            },
+            {
+                "name": "test_outputs.py::test_feed_profile_meets_limits",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.05428565799866192,
+                "start": 1795707466.9634902,
+                "stop": 1795707467.0338452,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_feed_profile_meets_limits():\n        \"\"\"Re-simulating the submitted profile in the plant model (stiff LSODA, rtol 1e-9, segment by\n        segment, dissolved oxygen checked on the solver steps plus a 200-per-hour grid with a bounded\n        refinement of the minimum) at kLa = kLa_max: C(t) >= 1.40 mg/L for all t in [0, 30 h], final\n        volume (exact sum V0 + sum F_i d_i, V is non-decreasing) <= 2.00 L, and S(30 h) <= 0.50 g/L.\n        A value on a limit is accepted; anything past it is not. Basis: design limits in instruction.md.\"\"\"\n        segs = _segments()\n        r = _simulate_design(segs)\n        V_end = plant.fed_volume(SPEC[\"V0_L\"], segs)\n        errors = []\n        if not r[\"DO_min\"] >= SPEC[\"DO_min_mg_per_L\"]:\n            errors.append(f\"dissolved oxygen falls to {r['DO_min']:.6f} mg/L at t = {r['t_DO_min']:.4f} h \"\n                          f\"(limit {SPEC['DO_min_mg_per_L']} mg/L)\")\n        if not V_end <= SPEC[\"V_max_L\"]:\n            errors.append(f\"final volume {V_end:.9f} L exceeds {SPEC['V_max_L']} L\")\n        if not r[\"S\"] <= SPEC[\"S_final_max_g_per_L\"]:\n            errors.append(f\"final sugar {r['S']:.6f} g/L exceeds {SPEC['S_final_max_g_per_L']} g/L\")\n>       assert not errors, \"; \".join(errors)\nE       AssertionError: dissolved oxygen falls to 0.012746 mg/L at t = 24.0904 h (limit 1.4 mg/L)\nE       assert not ['dissolved oxygen falls to 0.012746 mg/L at t = 24.0904 h (limit 1.4 mg/L)']\n\ntest_outputs.py:198: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            },
+            {
+                "name": "test_outputs.py::test_feed_profile_product",
+                "status": "failed",
+                "raw_status": "call_failed",
+                "duration": 0.05266148499958945,
+                "start": 1795707467.0339973,
+                "stop": 1795707467.0897772,
+                "retries": 0,
+                "file_path": "test_outputs.py",
+                "trace": "def test_feed_profile_product():\n        \"\"\"Total product P(30 h) * V(30 h) of the re-simulated profile is at least 98.5 % of the\n        best-known value for this design problem (48.12 g, found author-side by multi-start SLSQP on\n        6 segments at the convention constants). Basis: designs from correct optimisation reach\n        99.85 % to 99.88 % of it (reference solution with a 0.3 % DO margin, an independent\n        simplex-search/DO-tracking method, a design with 0.5 % margins on the limits) and an unpolished\n        DO-tracking start with hand-chosen segment lengths 99.3 %, so 1.5 % leaves room for any\n        sensible safety margin; ignoring the oxygen limit, Monod kinetics or a textbook exponential\n        feed fail the limits instead (README calibration).\"\"\"\n        segs = _segments()\n        r = _simulate_design(segs)\n        best = EXPECTED[\"design\"][\"best_known_PV_g\"]\n        PV = r[\"P\"] * r[\"V\"]\n>       assert PV >= (1.0 - PRODUCT_GAP) * best, \\\n            f\"P*V = {PV:.4f} g is below {(1 - PRODUCT_GAP):.1%} of the best-known {best:.4f} g\"\nE       AssertionError: P*V = 37.0267 g is below 98.5% of the best-known 48.1235 g\nE       assert 37.02673686694881 >= ((1.0 - 0.015) * 48.12354775991357)\n\ntest_outputs.py:214: AssertionError",
+                "message": "The test failed in the call phase due to an assertion error"
+            }
+        ]
+    }
+}

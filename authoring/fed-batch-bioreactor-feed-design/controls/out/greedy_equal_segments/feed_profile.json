@@ -1,0 +1,28 @@
+{
+  "segments": [
+    {
+      "duration_h": 5.0,
+      "feed_L_per_h": 0.0
+    },
+    {
+      "duration_h": 5.0,
+      "feed_L_per_h": 0.01435667073122426
+    },
+    {
+      "duration_h": 5.0,
+      "feed_L_per_h": 0.018532068554960972
+    },
+    {
+      "duration_h": 5.0,
+      "feed_L_per_h": 0.020082738986142247
+    },
+    {
+      "duration_h": 5.0,
+      "feed_L_per_h": 0.021613784184468573
+    },
+    {
+      "duration_h": 5.0,
+      "feed_L_per_h": 0.023180785839106034
+    }
+  ]
+}

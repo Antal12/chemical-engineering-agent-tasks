@@ -1,0 +1,80 @@
+[
+  {
+    "case": "no_output",
+    "want": 0,
+    "got": "0",
+    "ok": true
+  },
+  {
+    "case": "nan_constant",
+    "want": 0,
+    "got": "0",
+    "ok": true
+  },
+  {
+    "case": "number_as_string",
+    "want": 0,
+    "got": "0",
+    "ok": true
+  },
+  {
+    "case": "boolean_value",
+    "want": 0,
+    "got": "0",
+    "ok": true
+  },
+  {
+    "case": "extra_key",
+    "want": 0,
+    "got": "0",
+    "ok": true
+  },
+  {
+    "case": "duplicate_key",
+    "want": 0,
+    "got": "0",
+    "ok": true
+  },
+  {
+    "case": "symlinked_predictions",
+    "want": 0,
+    "got": "0",
+    "ok": true
+  },
+  {
+    "case": "best_design_on_bound",
+    "want": 1,
+    "got": "1",
+    "ok": true
+  },
+  {
+    "case": "best_minus_1e-6_m",
+    "want": 0,
+    "got": "0",
+    "ok": true
+  },
+  {
+    "case": "step_one_ulp_short",
+    "want": 0,
+    "got": "0",
+    "ok": true
+  },
+  {
+    "case": "step_longer_than_needed",
+    "want": 1,
+    "got": "1",
+    "ok": true
+  },
+  {
+    "case": "step_much_too_long",
+    "want": 0,
+    "got": "0",
+    "ok": true
+  },
+  {
+    "case": "bed_above_max",
+    "want": 0,
+    "got": "0",
+    "ok": true
+  }
+]

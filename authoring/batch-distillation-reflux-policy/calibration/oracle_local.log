@@ -1,0 +1,50 @@
+identification
+  start (0.2, 0.5, 0.8): theta = [0.34725189 0.69780972 0.62811794], J = 41.259491
+  start (1.0, 1.0, 0.4): theta = [0.3472519  0.69780972 0.62811794], J = 41.259491
+prediction
+design
+  targets: D_tot = 43.578950 kmol, final xS = 0.063804
+  building xD(xS, R) surrogate
+  start R 2.0-12.0, splits (0.25, 0.25, 0.25): t = 5.555457 h feasible=True
+  start R 2.0-12.0, splits (0.5, 0.25, 0.15): t = 5.555457 h feasible=True
+  start R 3.0-8.0, splits (0.25, 0.25, 0.25): t = 5.555457 h feasible=True
+  start R 3.0-8.0, splits (0.5, 0.25, 0.15): t = 5.555457 h feasible=True
+  start R 4.0-6.0, splits (0.25, 0.25, 0.25): t = 5.555457 h feasible=True
+  start R 4.0-6.0, splits (0.5, 0.25, 0.15): t = 5.555457 h feasible=True
+  start R 1.5-20.0, splits (0.25, 0.25, 0.25): t = 5.555457 h feasible=True
+  start R 1.5-20.0, splits (0.5, 0.25, 0.15): t = 5.555457 h feasible=True
+  exact check: purity 0.95000200 recovery 0.92000200 still 56.421 kmol time 5.555457 h
+{
+  "A12": 0.34725189502949805,
+  "A21": 0.6978097182222948,
+  "E_MV": 0.6281179369715388,
+  "xD_at_Dc_0": 0.9564375921737274,
+  "xD_at_Dc_6": 0.9521861712481601,
+  "xD_at_Dc_12": 0.9455469865387727,
+  "xD_at_Dc_18": 0.9321704955079565,
+  "xD_at_Dc_24": 0.8564063026108322,
+  "xS_end": 0.0978548220928701,
+  "xD_average": 0.9383387484499698,
+  "t_xD_090_h": 3.360479888062442
+}
+{
+  "segments": [
+    {
+      "reflux_ratio": 3.3283893923180514,
+      "end_time_h": 2.7231394768860238
+    },
+    {
+      "reflux_ratio": 4.228280128684509,
+      "end_time_h": 4.129524520499727
+    },
+    {
+      "reflux_ratio": 5.680240977698703,
+      "end_time_h": 4.968071314332074
+    },
+    {
+      "reflux_ratio": 7.924527116194469,
+      "end_time_h": 5.5554570007750685
+    }
+  ]
+}
+rc=0 elapsed=54s

@@ -1,0 +1,8 @@
+n=  5  S=430.621  dconst(rel k, abs E/Ed/d)=k:+1.45e-05, E:+5.60e-01, kd:-2.90e-03, Ed:+7.63e+00, d:-1.02e-02
+        max|dX|=1.68e-03  max|da|=6.28e-03
+n= 10  S=430.619  dconst(rel k, abs E/Ed/d)=k:+3.68e-06, E:+1.42e-01, kd:-7.24e-04, Ed:+1.93e+00, d:-2.55e-03
+        max|dX|=4.21e-04  max|da|=3.74e-04
+n= 20  S=430.619  dconst(rel k, abs E/Ed/d)=k:+9.23e-07, E:+3.55e-02, kd:-1.81e-04, Ed:+4.82e-01, d:-6.38e-04
+        max|dX|=1.05e-04  max|da|=9.35e-05
+n= 50  S=430.619  dconst(rel k, abs E/Ed/d)=k:+1.49e-07, E:+5.70e-03, kd:-2.89e-05, Ed:+7.71e-02, d:-1.02e-04
+        max|dX|=1.69e-05  max|da|=1.49e-05
